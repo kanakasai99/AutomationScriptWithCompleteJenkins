@@ -16,7 +16,9 @@ import org.testng.annotations.DataProvider;
         plugin = {
                 "pretty",
                 "html:target/cucumber-report.html",
+                "rerun:test-output/failedrerun.txt"
         },
+        tags = "not @skip",
         monochrome = true
 )
 public class LoginRunner extends AbstractTestNGCucumberTests {
@@ -24,6 +26,9 @@ public class LoginRunner extends AbstractTestNGCucumberTests {
         @Override
         @DataProvider(parallel = true) // 🔥 parallel execution
         public Object[][] scenarios() {
+
+
+
                 return super.scenarios();
         }
 }
