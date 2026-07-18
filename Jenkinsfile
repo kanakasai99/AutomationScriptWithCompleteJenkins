@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     triggers {
-        cron('15 20 * * *')   // Every day at 8:15 PM
+        cron('15 20 * * *')
     }
 
     stages {
@@ -13,35 +13,21 @@ pipeline {
             }
         }
 
-        stage('Navigate to Project') {
-            steps {
-                dir('C:\\Users\\Sai\\AutpmationForEverything') {
-                    echo "Project Directory Found"
-                }
-            }
-        }
-
         stage('Clean Project') {
             steps {
-                dir('C:\\Users\\Sai\\AutpmationForEverything') {
-                    bat 'mvn clean'
-                }
+                bat 'mvn clean'
             }
         }
 
         stage('Compile Project') {
             steps {
-                dir('C:\\Users\\Sai\\AutpmationForEverything') {
-                    bat 'mvn compile'
-                }
+                bat 'mvn compile'
             }
         }
 
         stage('Execute Automation Tests') {
             steps {
-                dir('C:\\Users\\Sai\\AutpmationForEverything') {
-                    bat 'mvn test'
-                }
+                bat 'mvn test'
             }
         }
 
@@ -52,7 +38,7 @@ pipeline {
         }
     }
 
-   post {
+    post {
         always {
             emailext(
                 subject: "Jenkins Build - ${currentBuild.currentResult}",
@@ -65,6 +51,7 @@ pipeline {
                     <b>Build URL:</b> ${BUILD_URL}
                 """,
                 mimeType: 'text/html',
+                attachmentsPattern: 'target/cucumber-report.html',
                 to: 'kanakasai.mereddy03@gmail.com'
             )
         }
