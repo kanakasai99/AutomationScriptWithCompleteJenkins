@@ -1,0 +1,34 @@
+2026-07-18 22:33:11 INFO  BaseClass:26 - ====================================
+2026-07-18 22:33:11 INFO  BaseClass:27 - Framework Execution Started
+2026-07-18 22:33:11 INFO  BaseClass:28 - ====================================
+2026-07-18 22:33:12 INFO  BaseClass:34 - ====================================
+2026-07-18 22:33:12 INFO  BaseClass:34 - ====================================
+2026-07-18 22:33:12 INFO  BaseClass:34 - ====================================
+2026-07-18 22:33:12 INFO  BaseClass:35 - Scenario Started : I want to test practice login page with Scenario outline
+2026-07-18 22:33:12 INFO  BaseClass:34 - ====================================
+2026-07-18 22:33:12 INFO  BaseClass:35 - Scenario Started : To check the no such elemrnt exception
+2026-07-18 22:33:12 INFO  BaseClass:35 - Scenario Started : I want to test practice login page with Scenario outline
+2026-07-18 22:33:12 INFO  BaseClass:35 - Scenario Started : I want to test practice login page for practise blog
+2026-07-18 22:33:16 INFO  BaseClass:43 - Browser Launched Successfully
+2026-07-18 22:33:16 INFO  BaseClass:43 - Browser Launched Successfully
+2026-07-18 22:33:16 INFO  BaseClass:43 - Browser Launched Successfully
+2026-07-18 22:33:16 INFO  BaseClass:43 - Browser Launched Successfully
+2026-07-18 22:33:21 INFO  BaseClass:49 - Scenario Status : PASSED
+2026-07-18 22:33:21 INFO  BaseClass:77 - Scenario Passed : I want to test practice login page with Scenario outline
+2026-07-18 22:33:21 INFO  BaseClass:82 - Browser Closed
+2026-07-18 22:33:21 INFO  BaseClass:83 - ====================================
+2026-07-18 22:33:21 INFO  BaseClass:49 - Scenario Status : PASSED
+2026-07-18 22:33:21 INFO  BaseClass:77 - Scenario Passed : I want to test practice login page with Scenario outline
+2026-07-18 22:33:21 INFO  BaseClass:49 - Scenario Status : PASSED
+2026-07-18 22:33:21 INFO  BaseClass:77 - Scenario Passed : I want to test practice login page for practise blog
+2026-07-18 22:33:22 INFO  BaseClass:82 - Browser Closed
+2026-07-18 22:33:22 INFO  BaseClass:83 - ====================================
+2026-07-18 22:33:22 INFO  BaseClass:82 - Browser Closed
+2026-07-18 22:33:22 INFO  BaseClass:83 - ====================================
+2026-07-18 22:33:29 INFO  BaseClass:49 - Scenario Status : PASSED
+2026-07-18 22:33:29 INFO  BaseClass:77 - Scenario Passed : To check the no such elemrnt exception
+2026-07-18 22:33:29 INFO  BaseClass:82 - Browser Closed
+2026-07-18 22:33:29 INFO  BaseClass:83 - ====================================
+2026-07-18 22:33:30 INFO  BaseClass:91 - ====================================
+2026-07-18 22:33:30 INFO  BaseClass:92 - Framework Execution Completed
+2026-07-18 22:33:30 INFO  BaseClass:93 - ====================================
