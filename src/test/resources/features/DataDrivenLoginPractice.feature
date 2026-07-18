@@ -6,5 +6,5 @@ Feature: Just a Invalid login practice
     Then the outcome should be "<expected>"
     Examples:
       |username|password|expected|
-      |student|Password12|success|
+      |student|Password123|success|
       |sai    |Sai1234   |error  |
