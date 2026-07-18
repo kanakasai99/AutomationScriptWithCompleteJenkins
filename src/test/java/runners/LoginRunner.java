@@ -32,3 +32,4 @@ public class LoginRunner extends AbstractTestNGCucumberTests {
                 return super.scenarios();
         }
 }
+

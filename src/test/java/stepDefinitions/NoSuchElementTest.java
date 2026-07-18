@@ -11,7 +11,7 @@ import utils.DriverFactory;
 
 
 public class NoSuchElementTest {
-HomePage page;
+    HomePage page;
     PracticeHomePage practicePage;
     ExceptionPage exceptionPage;
 

@@ -8,13 +8,9 @@ public class DriverFactory {
     private static ThreadLocal<WebDriver> driver = new ThreadLocal<>();
 
     public static void initDriver() {
-        System.setProperty("webdriver.chrome.driver",
-                "C:\\Users\\Sai\\Downloads\\chromedriver-win64\\chromedriver.exe");
-
         driver.set(new ChromeDriver());
         getDriver().manage().window().maximize();
     }
-
     public static WebDriver getDriver() {
 
         return driver.get();
