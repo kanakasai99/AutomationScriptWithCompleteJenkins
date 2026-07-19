@@ -21,7 +21,7 @@ import org.testng.annotations.DataProvider;
         tags = "not @skip",
         monochrome = true
 )
-public class LoginRunner extends AbstractTestNGCucumberTests {
+public class Runner extends AbstractTestNGCucumberTests {
 
         @Override
         @DataProvider(parallel = true) // 🔥 parallel execution

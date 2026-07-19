@@ -10,7 +10,7 @@ import utils.DriverFactory;
 
 
 
-public class NoSuchElementTest {
+public class ExceptionPageTest {
     HomePage page;
     PracticeHomePage practicePage;
     ExceptionPage exceptionPage;
@@ -23,7 +23,7 @@ public class NoSuchElementTest {
       DriverFactory.getDriver().get(ConfigReader.getInstance().getProperty("HomepageUrl"));
       page.verifyHomePage();
       page.navigateExceptionPageLink();
-        practicePage.clickLinks();
+        practicePage.clickExceptionLink();
         exceptionPage.verifyExceptionPage();
     }
     @When("user enter perform the action")

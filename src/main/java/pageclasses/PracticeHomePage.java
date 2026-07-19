@@ -15,7 +15,11 @@ public class PracticeHomePage {
         this.wait=new WebDriverWait(driver, Duration.ofSeconds(10));
     }
     By exceptionLink= By.xpath("//a[contains(text(),'Test Exceptions')]");
-    public void clickLinks(){
+    By tableLink=By.xpath("//a[contains(text(),'Test Table')]");
+    public void clickExceptionLink(){
       wait.until(ExpectedConditions.visibilityOfElementLocated(exceptionLink)).click();
+    }
+    public void clickTableLink(){
+        wait.until(ExpectedConditions.visibilityOfElementLocated(tableLink)).click();
     }
 }

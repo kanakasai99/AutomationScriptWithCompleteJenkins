@@ -2,7 +2,7 @@
 <suite name="CucumberSuite">
     <test name="CucumberTest">
         <classes>
-            <class name="runners.LoginRunner"/>
+            <class name="runners.Runner"/>
         </classes>
     </test>
 </suite>
