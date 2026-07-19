@@ -1,0 +1,13 @@
+2026-07-19 15:28:39 INFO  BaseClass:26 - ====================================
+2026-07-19 15:28:39 INFO  BaseClass:27 - Framework Execution Started
+2026-07-19 15:28:39 INFO  BaseClass:28 - ====================================
+2026-07-19 15:28:39 INFO  BaseClass:34 - ====================================
+2026-07-19 15:28:39 INFO  BaseClass:35 - Scenario Started : To practice dynamic data table
+2026-07-19 15:28:40 INFO  BaseClass:43 - Browser Launched Successfully
+2026-07-19 15:28:44 INFO  BaseClass:49 - Scenario Status : PASSED
+2026-07-19 15:28:44 INFO  BaseClass:77 - Scenario Passed : To practice dynamic data table
+2026-07-19 15:28:44 INFO  BaseClass:82 - Browser Closed
+2026-07-19 15:28:44 INFO  BaseClass:83 - ====================================
+2026-07-19 15:28:45 INFO  BaseClass:91 - ====================================
+2026-07-19 15:28:45 INFO  BaseClass:92 - Framework Execution Completed
+2026-07-19 15:28:45 INFO  BaseClass:93 - ====================================

@@ -1,17 +1,28 @@
 package pageclasses;
 
+import io.cucumber.java.eo.Se;
 import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import java.util.List;
 
 public class TestTablePage {
  WebDriver driver;
     WebDriverWait wait;
+
     By language=By.xpath("//input[contains(@type,'radio') and contains(@value,'Java')]");
-    public TestTablePage(WebDriver driver){
+  By level3= By.xpath("//input[contains(@type,'checkbox') and contains(@value,'Advanced')]");
+    By level2= By.xpath("//input[contains(@type,'checkbox') and contains(@value,'Intermediate')]");
+    By level1= By.xpath("//input[contains(@type,'checkbox') and contains(@value,'Beginner')]");
+
+    By dropdown=By.xpath("//select[contains(@id,'sortBy')]");
+
+  public TestTablePage(WebDriver driver){
         this.driver=driver;
         this.wait=new WebDriverWait(driver, Duration.ofSeconds(10));
 
@@ -28,13 +39,53 @@ public void verifyTableTitle() {
             System.out.println("title not match , not on correct url");
         }
     }
-    public Boolean selectAndVerifylanguage() {
+    public boolean selectAndVerifylanguage() {
+        WebElement radio = wait.until(ExpectedConditions.elementToBeClickable(language));
 
-        WebElement radio=driver.findElement(language);
-        radio.click();
-       return radio.isSelected();
+        if (!radio.isSelected()) {
+            radio.click();
+        }
+        return radio.isSelected();
+    }
 
+    public boolean selectLevels(){
+        JavascriptExecutor js = (JavascriptExecutor) driver;
+
+        js.executeScript("arguments[0].scrollIntoView(true);", driver.findElement(level1));
+
+        WebElement checkBox1 = wait.until(
+                ExpectedConditions.elementToBeClickable(level1));
+        if (!checkBox1.isSelected()) {
+            checkBox1.click();
+        }
+
+        WebElement checkBox2 = wait.until(
+                ExpectedConditions.elementToBeClickable(level2));
+        if (!checkBox2.isSelected()) {
+            checkBox2.click();
+        }
+
+        WebElement checkBox3 = wait.until(
+                ExpectedConditions.elementToBeClickable(level3));
+        if (!checkBox3.isSelected()) {
+            checkBox3.click();
+        }
+
+        return checkBox1.isSelected()
+                && checkBox2.isSelected()
+                && checkBox3.isSelected();
+    }
+
+    public void setDropdown(){
+      Select select=new Select(driver.findElement(dropdown));
+        List<WebElement>options =select.getOptions();
+                select.selectByVisibleText("Level");
 
 
     }
-}
+    public boolean verifyDropDown(){
+        Select select=new Select(driver.findElement(dropdown));
+        String actualValue=select.getFirstSelectedOption().getText();
+        return actualValue.equals("Level");
+    }
+    }

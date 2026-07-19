@@ -30,6 +30,9 @@ public class DynamicDataTableTest {
     @When("the user is able to select the table content in table page")
     public void the_user_is_able_to_select_the_table_content_in_table_page() {
         Assert.assertTrue(tablePage.selectAndVerifylanguage(),"Language is not selected");
+        Assert.assertTrue(tablePage.selectLevels(),"Levels are not selected");
+        tablePage.setDropdown();
+        Assert.assertTrue(tablePage.verifyDropDown(),"Dropdown is not set please check");
     }
 
     @Then("the user is able to get the selected test table results")
