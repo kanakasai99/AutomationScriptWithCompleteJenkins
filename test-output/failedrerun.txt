@@ -1,2 +1,0 @@
-file:src/test/resources/features/NoSuchElement.feature:3
-file:src/test/resources/features/DynamicDataTable.feature:2

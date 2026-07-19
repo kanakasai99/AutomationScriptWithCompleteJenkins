@@ -9,7 +9,10 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 public class TestTablePage {
  WebDriver driver;
@@ -21,8 +24,14 @@ public class TestTablePage {
     By level1= By.xpath("//input[contains(@type,'checkbox') and contains(@value,'Beginner')]");
 
     By dropdown=By.xpath("//select[contains(@id,'sortBy')]");
+  By headers=By.xpath("//table[contains(@id,'courses_table')]/descendant::tr/th");
+    By rows=By.xpath("//table[contains(@id,'courses_table')]/descendant::tbody/tr");
 
-  public TestTablePage(WebDriver driver){
+
+
+
+
+    public TestTablePage(WebDriver driver){
         this.driver=driver;
         this.wait=new WebDriverWait(driver, Duration.ofSeconds(10));
 
@@ -88,4 +97,41 @@ public void verifyTableTitle() {
         String actualValue=select.getFirstSelectedOption().getText();
         return actualValue.equals("Level");
     }
+
+    public List<Map<String,String>> getTableData(){
+
+        List<Map<String,String>> tableData= new ArrayList<>();
+
+        //collect header first
+        wait.until(ExpectedConditions.visibilityOfElementLocated(headers));
+        List<WebElement> headerData=driver.findElements(headers);
+
+        //collect All rows
+        wait.until(ExpectedConditions.visibilityOfElementLocated(rows));
+        List<WebElement> rowData=driver.findElements(rows);
+
+
+        System.out.println("Rows found: " + rowData.size());
+
+        // get all rows and iterate through each row
+
+        for(WebElement row: rowData){
+
+            //get the cells in each row
+           List<WebElement> cells= row.findElements(By.tagName("td"));
+
+            //create map for storing header and cell data for each row
+           Map<String,String> eachRowData=new LinkedHashMap<>();
+
+
+           for(int i=0;i< headerData.size();i++){
+               eachRowData.put(headerData.get(i).getText(),cells.get(i).getText());
+           }
+           tableData.add(eachRowData);
+
+        }
+        return tableData;
     }
+
+
+}

@@ -11,6 +11,9 @@ import pageclasses.TestTablePage;
 import utils.ConfigReader;
 import utils.DriverFactory;
 
+import java.util.List;
+import java.util.Map;
+
 public class DynamicDataTableTest {
     HomePage page;
     PracticeHomePage practicePage;
@@ -37,6 +40,14 @@ public class DynamicDataTableTest {
 
     @Then("the user is able to get the selected test table results")
     public void the_user_is_able_to_get_the_selected_test_table_results() {
+        System.out.println("Inside Step Definition");
 
+        List<Map<String, String>> table = tablePage.getTableData();
+
+        System.out.println("Table Size : " + table.size());
+
+        for (Map<String, String> row : table) {
+            System.out.println(row);
+        }
     }
 }
