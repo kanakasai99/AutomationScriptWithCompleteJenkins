@@ -10,7 +10,7 @@ import java.time.Duration;
 public class TestTablePage {
  WebDriver driver;
     WebDriverWait wait;
-    By language=By.xpath("//input[contains(@value,'Java')]");
+    By language=By.xpath("//input[contains(@type,'radio') and contains(@value,'Java')]");
     public TestTablePage(WebDriver driver){
         this.driver=driver;
         this.wait=new WebDriverWait(driver, Duration.ofSeconds(10));
